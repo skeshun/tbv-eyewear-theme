@@ -1,0 +1,89 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="{{ settings.color_primary | default: '#4285F4' }}">
+    
+    <link rel="canonical" href="{{ canonical_url }}">
+    
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -%}
+
+    {%- unless settings.font_heading.system? and settings.font_body.system? -%}
+      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+    {%- endunless -%}
+
+    <!-- Google Fonts: Lato -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; {{ 'general.meta.tags' | t: tags: current_tags | join: ', ' }}{% endif -%}
+      {%- if current_page != 1 %} &ndash; {{ 'general.meta.page' | t: page: current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+
+    {% if page_description %}
+      <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}
+
+    {% render 'meta-tags' %}
+
+    <!-- Theme CSS -->
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+
+    <!-- Theme JavaScript (deferred) -->
+    <script src="{{ 'search.js' | asset_url }}" defer></script>
+    <script src="{{ 'animations.js' | asset_url }}" defer></script>
+    <script src="{{ 'product-configurator.js' | asset_url }}" defer></script>
+    <script src="{{ 'prescription-handler.js' | asset_url }}" defer></script>
+    <script src="{{ 'validation.js' | asset_url }}" defer></script>
+    <script src="{{ 'cart-drawer.js' | asset_url }}" defer></script>
+
+    {{ content_for_header }}
+  </head>
+
+  <body class="template-{{ template.name | handle }} template-{{ template.suffix | handle }}">
+    <a class="sr-only" href="#main-content">{{ 'accessibility.skip_to_text' | t | default: 'Skip to content' }}</a>
+
+    {% section 'header' %}
+
+    <main id="main-content" role="main">
+      {{ content_for_layout }}
+    </main>
+
+    {% section 'footer' %}
+
+    {% section 'cart-drawer' %}
+
+    <!-- Cart Drawer Overlay (created by JS) -->
+    
+    <script>
+      // Global theme configuration
+      window.Shopify = window.Shopify || {};
+      window.Shopify.theme = {
+        moneyFormat: {{ shop.money_format | json }},
+        currency: {{ cart.currency.iso_code | json }}
+      };
+
+      // Initialize theme modules after DOM ready
+      document.addEventListener('DOMContentLoaded', function() {
+        // Product configurator integration
+        if (document.querySelector('.product-configurator')) {
+          const configurator = new ProductConfigurator('.product-configurator');
+          const prescriptionHandler = new PrescriptionHandler('.prescription-section');
+          
+          // Connect prescription handler to configurator
+          document.addEventListener('prescription:updated', function(e) {
+            configurator.setPrescriptionData(e.detail);
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

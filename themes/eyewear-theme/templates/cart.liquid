@@ -1,0 +1,193 @@
+{% comment %}
+  Cart Page Template
+  Full cart page with line item editing
+{% endcomment %}
+
+<div class="cart-page container section">
+  <h1>Your Cart</h1>
+
+  {% if cart.item_count > 0 %}
+    <form action="/cart" method="post" novalidate class="cart-form">
+      
+      <div class="cart-items">
+        {% for item in cart.items %}
+          <div class="cart-page-item">
+            
+            {% comment %} Product Image {% endcomment %}
+            <div class="cart-item-image">
+              <img src="{{ item.image | image_url: width: 200 }}" 
+                   alt="{{ item.title | escape }}" 
+                   loading="lazy">
+            </div>
+
+            {% comment %} Product Details {% endcomment %}
+            <div class="cart-item-details">
+              <h3>
+                <a href="{{ item.product.url }}">{{ item.product.title }}</a>
+              </h3>
+              
+              {% if item.variant.title != 'Default Title' %}
+                <p class="cart-item-variant">{{ item.variant.title }}</p>
+              {% endif %}
+
+              {% comment %} Line Item Properties {% endcomment %}
+              {% if item.properties.size > 0 %}
+                <div class="cart-item-properties">
+                  {% for property in item.properties %}
+                    {% unless property.first == '_' %}
+                      <div class="property">
+                        <strong>{{ property.first }}:</strong> {{ property.last }}
+                      </div>
+                    {% endunless %}
+                  {% endfor %}
+                </div>
+              {% endif %}
+
+              {% comment %} Quantity {% endcomment %}
+              <div class="cart-item-quantity">
+                <label for="updates_{{ item.key }}" class="sr-only">Quantity</label>
+                <input type="number" 
+                       name="updates[{{ item.key }}]" 
+                       id="updates_{{ item.key }}" 
+                       value="{{ item.quantity }}" 
+                       min="0">
+                <a href="/cart/change?line={{ forloop.index }}&quantity=0" 
+                   class="cart-item-remove">
+                  Remove
+                </a>
+              </div>
+
+              {% comment %} Price {% endcomment %}
+              <div class="cart-item-price">
+                {{ item.final_line_price | money }}
+              </div>
+
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      {% comment %} Cart Totals {% endcomment %}
+      <div class="cart-totals-section">
+        <div class="cart-totals">
+          <div class="cart-total-row">
+            <span>Subtotal</span>
+            <span>{{ cart.total_price | money }}</span>
+          </div>
+          <p class="cart-note" style="font-size: 0.875rem; color: var(--color-text-light); margin-top: var(--spacing-sm);">
+            Shipping and taxes calculated at checkout
+          </p>
+        </div>
+
+        <button type="submit" name="update" class="btn btn--secondary">
+          Update Cart
+        </button>
+
+        <a href="/checkout" class="btn btn--large" style="width: 100%; margin-top: var(--spacing-sm);">
+          Checkout
+        </a>
+      </div>
+
+    </form>
+  {% else %}
+    <div class="cart-empty">
+      <p>Your cart is empty.</p>
+      <a href="{{ routes.collections_url }}/all" class="btn">Continue Shopping</a>
+    </div>
+  {% endif %}
+
+</div>
+
+<style>
+  .cart-items {
+    margin-bottom: var(--spacing-lg);
+  }
+  
+  .cart-page-item {
+    display: flex;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .cart-item-image img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: var(--border-radius);
+  }
+  
+  .cart-item-details {
+    flex: 1;
+  }
+  
+  .cart-item-variant {
+    color: var(--color-text-light);
+    font-size: 0.875rem;
+    margin: var(--spacing-xs) 0;
+  }
+  
+  .cart-item-properties {
+    margin: var(--spacing-xs) 0;
+    font-size: 0.875rem;
+    color: var(--color-text-light);
+  }
+  
+  .cart-item-quantity {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin: var(--spacing-sm) 0;
+  }
+  
+  .cart-item-quantity input[type="number"] {
+    width: 80px;
+    padding: 0.5rem;
+  }
+  
+  .cart-item-remove {
+    color: var(--color-text-light);
+    font-size: 0.875rem;
+  }
+  
+  .cart-item-remove:hover {
+    color: #e74c3c;
+  }
+  
+  .cart-item-price {
+    font-weight: 600;
+    font-size: 1.125rem;
+    margin-top: var(--spacing-sm);
+  }
+  
+  .cart-totals-section {
+    border-top: 2px solid var(--color-border);
+    padding-top: var(--spacing-md);
+    max-width: 400px;
+    margin-left: auto;
+  }
+  
+  .cart-total-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+  }
+  
+  .cart-empty {
+    text-align: center;
+    padding: var(--spacing-xl) 0;
+  }
+  
+  @media (max-width: 768px) {
+    .cart-page-item {
+      flex-direction: column;
+    }
+    
+    .cart-item-image {
+      align-self: center;
+    }
+  }
+</style>

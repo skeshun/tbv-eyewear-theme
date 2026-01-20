@@ -1,0 +1,88 @@
+{% comment %}
+  Cart Drawer Section
+  Slide-out cart drawer for quick cart access
+{% endcomment %}
+
+<div class="cart-drawer">
+  <div class="cart-drawer__header">
+    <h2>Your Cart</h2>
+    <button class="cart-drawer__close" aria-label="Close cart" type="button">&times;</button>
+  </div>
+  
+  <div class="cart-drawer__items">
+    {% comment %} Cart items will be loaded via JavaScript {% endcomment %}
+    <p class="text-center">Loading cart...</p>
+  </div>
+  
+  <div class="cart-drawer__totals">
+    {% comment %} Totals will be updated via JavaScript {% endcomment %}
+  </div>
+</div>
+
+<style>
+  .cart-item {
+    display: flex;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+    border-bottom: 1px solid var(--color-border);
+  }
+  
+  .cart-item__image img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: var(--border-radius);
+  }
+  
+  .cart-item__details {
+    flex: 1;
+  }
+  
+  .cart-item__quantity {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    margin: var(--spacing-xs) 0;
+  }
+  
+  .cart-item__quantity button {
+    background: var(--color-background-light);
+    border: 1px solid var(--color-border);
+    padding: 0.25rem 0.5rem;
+    cursor: pointer;
+    border-radius: var(--border-radius);
+  }
+  
+  .cart-item__remove {
+    background: none;
+    border: none;
+    color: var(--color-text-light);
+    cursor: pointer;
+    font-size: 0.875rem;
+    margin-top: var(--spacing-xs);
+  }
+  
+  .cart-item__remove:hover {
+    color: #e74c3c;
+  }
+  
+  .cart-totals {
+    padding: var(--spacing-md);
+    border-top: 1px solid var(--color-border);
+  }
+  
+  .cart-totals__subtotal {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Cart Drawer",
+  "settings": []
+}
+{% endschema %}

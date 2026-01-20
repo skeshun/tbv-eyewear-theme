@@ -1,0 +1,158 @@
+{% comment %}
+  Prescription Input Section
+  Handles prescription form fields and file uploads
+{% endcomment %}
+
+<div class="prescription-section" style="display: none;">
+  <h3>Prescription Information</h3>
+  
+  <p class="prescription-note">
+    <strong>Optional:</strong> You can add your prescription now or upload it later. 
+    This helps us prepare your order, but won't block checkout for non-prescription items.
+  </p>
+
+  <form class="prescription-form">
+    
+    {% comment %} Right Eye (OD) {% endcomment %}
+    <div class="prescription-eye">
+      <h4>Right Eye (OD)</h4>
+      
+      <div class="form-group">
+        <label class="form-label" for="prescription-right-sph">SPH</label>
+        <input type="number" 
+               step="0.25" 
+               class="form-input" 
+               id="prescription-right-sph" 
+               name="prescription-right-sph"
+               data-rx-required="SPH (Right Eye)">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="prescription-right-cyl">CYL</label>
+        <input type="number" 
+               step="0.25" 
+               class="form-input" 
+               id="prescription-right-cyl" 
+               name="prescription-right-cyl">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="prescription-right-axis">Axis</label>
+        <input type="number" 
+               min="0" 
+               max="180" 
+               step="1" 
+               class="form-input" 
+               id="prescription-right-axis" 
+               name="prescription-right-axis">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="prescription-right-add">ADD (if applicable)</label>
+        <input type="number" 
+               step="0.25" 
+               class="form-input" 
+               id="prescription-right-add" 
+               name="prescription-right-add">
+      </div>
+    </div>
+
+    {% comment %} Left Eye (OS) {% endcomment %}
+    <div class="prescription-eye">
+      <h4>Left Eye (OS)</h4>
+      
+      <div class="form-group">
+        <label class="form-label" for="prescription-left-sph">SPH</label>
+        <input type="number" 
+               step="0.25" 
+               class="form-input" 
+               id="prescription-left-sph" 
+               name="prescription-left-sph"
+               data-rx-required="SPH (Left Eye)">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="prescription-left-cyl">CYL</label>
+        <input type="number" 
+               step="0.25" 
+               class="form-input" 
+               id="prescription-left-cyl" 
+               name="prescription-left-cyl">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="prescription-left-axis">Axis</label>
+        <input type="number" 
+               min="0" 
+               max="180" 
+               step="1" 
+               class="form-input" 
+               id="prescription-left-axis" 
+               name="prescription-left-axis">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="prescription-left-add">ADD (if applicable)</label>
+        <input type="number" 
+               step="0.25" 
+               class="form-input" 
+               id="prescription-left-add" 
+               name="prescription-left-add">
+      </div>
+    </div>
+
+    {% comment %} Prescription File Upload {% endcomment %}
+    <div class="form-group">
+      <label class="form-label" for="prescription-file">Upload Prescription (Optional)</label>
+      <div class="file-upload-area">
+        <input type="file" 
+               id="prescription-file" 
+               name="prescription-file" 
+               accept="image/*,.pdf">
+      </div>
+      <p style="font-size: 0.875rem; color: var(--color-text-light); margin-top: var(--spacing-xs);">
+        Accepted formats: JPG, PNG, PDF (Max 10MB)
+      </p>
+    </div>
+
+    {% comment %} Additional Notes {% endcomment %}
+    <div class="form-group">
+      <label class="form-label" for="prescription-notes">Additional Notes (Optional)</label>
+      <textarea class="form-textarea" 
+                id="prescription-notes" 
+                name="prescription-notes" 
+                rows="4"></textarea>
+    </div>
+
+  </form>
+</div>
+
+<style>
+  .prescription-section {
+    margin-top: var(--spacing-md);
+  }
+  
+  .prescription-eye {
+    margin-bottom: var(--spacing-md);
+    padding: var(--spacing-md);
+    background-color: var(--color-background);
+    border-radius: var(--border-radius);
+  }
+  
+  .prescription-eye h4 {
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-primary);
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Prescription Input",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Prescription Input"
+    }
+  ]
+}
+{% endschema %}

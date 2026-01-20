@@ -1,0 +1,151 @@
+{% comment %}
+  Lens Selector Section
+  Displays lens options based on product type and metafields
+{% endcomment %}
+
+<div class="lens-selector" style="display: none;">
+  <h3>Select Lens Type</h3>
+  
+  {% comment %} Prescription Lenses {% endcomment %}
+  <div class="lens-category">
+    <h4>Prescription Lenses</h4>
+    
+    <div class="form-group">
+      <label>
+        <input type="radio" 
+               name="lens-type" 
+               value="single-vision-plain" 
+               data-lens-type="Single Vision (Plain)"
+               data-requires-prescription="true">
+        Single Vision (Plain)
+      </label>
+    </div>
+
+    <div class="form-group">
+      <label>
+        <input type="radio" 
+               name="lens-type" 
+               value="single-vision-photochromic" 
+               data-lens-type="Single Vision (Photochromic)"
+               data-requires-prescription="true">
+        Single Vision (Photochromic)
+      </label>
+    </div>
+
+    <div class="form-group">
+      <label>
+        <input type="radio" 
+               name="lens-type" 
+               value="single-vision-blue-light" 
+               data-lens-type="Single Vision (Blue Light)"
+               data-requires-prescription="true">
+        Single Vision (Blue Light)
+      </label>
+    </div>
+
+    <div class="form-group">
+      <label>
+        <input type="radio" 
+               name="lens-type" 
+               value="bifocal" 
+               data-lens-type="Bifocal"
+               data-requires-prescription="true">
+        Bifocal
+      </label>
+    </div>
+
+    <div class="form-group">
+      <label>
+        <input type="radio" 
+               name="lens-type" 
+               value="progressive" 
+               data-lens-type="Progressive"
+               data-requires-prescription="true">
+        Progressive
+      </label>
+    </div>
+
+    <div class="form-group">
+      <label>
+        <input type="radio" 
+               name="lens-type" 
+               value="reading" 
+               data-lens-type="Reading"
+               data-requires-prescription="true">
+        Reading
+      </label>
+    </div>
+  </div>
+
+  {% comment %} Non-Prescription Lenses {% endcomment %}
+  <div class="lens-category">
+    <h4>Non-Prescription Lenses</h4>
+    
+    <div class="form-group">
+      <label>
+        <input type="radio" 
+               name="lens-type" 
+               value="plain" 
+               data-lens-type="Plain"
+               data-requires-prescription="false">
+        Plain
+      </label>
+    </div>
+
+    <div class="form-group">
+      <label>
+        <input type="radio" 
+               name="lens-type" 
+               value="blue-light" 
+               data-lens-type="Blue Light"
+               data-requires-prescription="false">
+        Blue Light
+      </label>
+    </div>
+
+    <div class="form-group">
+      <label>
+        <input type="radio" 
+               name="lens-type" 
+               value="polarized" 
+               data-lens-type="Polarized"
+               data-requires-prescription="false">
+        Polarized
+      </label>
+    </div>
+
+    <div class="form-group">
+      <label>
+        <input type="radio" 
+               name="lens-type" 
+               value="tinted" 
+               data-lens-type="Tinted"
+               data-requires-prescription="false">
+        Tinted
+      </label>
+    </div>
+
+    <div class="form-group">
+      <label>
+        <input type="radio" 
+               name="lens-type" 
+               value="photochromic" 
+               data-lens-type="Photochromic"
+               data-requires-prescription="false">
+        Photochromic
+      </label>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Lens Selector",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Lens Selector"
+    }
+  ]
+}
+{% endschema %}

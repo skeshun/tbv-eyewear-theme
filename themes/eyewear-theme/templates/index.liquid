@@ -1,0 +1,217 @@
+{% comment %}
+  Home Page Template with Hero Banner
+{% endcomment %}
+
+{% section 'hero-banner' %}
+
+<a id="catalog"></a>
+
+<div class="home-catalog-section container section">
+  <div class="catalog-header">
+    <h2>Shop Our Collection</h2>
+    <p class="catalog-subtitle">Discover premium eyewear for every style and need</p>
+  </div>
+
+  {% if collections.featured != blank %}
+    <div class="featured-products-row">
+      {% for product in collections.featured.products limit: 8 %}
+        <div class="home-product-card" data-product-card>
+          <a href="{{ product.url }}" class="home-product-link">
+            <div class="home-product-image-wrapper">
+              {% if product.featured_image %}
+                <img src="{{ product.featured_image | image_url: width: 400 }}" 
+                     alt="{{ product.title | escape }}"
+                     loading="lazy"
+                     class="home-product-image">
+              {% else %}
+                <div class="home-product-placeholder"></div>
+              {% endif %}
+              <div class="home-product-overlay">
+                <span>View Details</span>
+              </div>
+            </div>
+            <div class="home-product-info">
+              <h3 class="home-product-title">{{ product.title }}</h3>
+              <div class="home-product-price">{{ product.price | money }}</div>
+            </div>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="home-view-all">
+      <a href="{{ routes.collections_url }}/all" class="btn btn--secondary">View All Products</a>
+    </div>
+  {% endif %}
+</div>
+
+<style>
+  .home-catalog-section {
+    padding-top: var(--spacing-xl);
+  }
+
+  .catalog-header {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .catalog-header h2 {
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .catalog-subtitle {
+    font-size: 1.125rem;
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .featured-products-row {
+    display: flex;
+    gap: var(--spacing-md);
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: var(--spacing-sm);
+    margin-bottom: var(--spacing-lg);
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-primary) var(--color-background-light);
+  }
+
+  .featured-products-row::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .featured-products-row::-webkit-scrollbar-track {
+    background: var(--color-background-light);
+    border-radius: 10px;
+  }
+
+  .featured-products-row::-webkit-scrollbar-thumb {
+    background: var(--color-primary);
+    border-radius: 10px;
+  }
+
+  .featured-products-row .home-product-card {
+    flex: 0 0 250px;
+    scroll-snap-align: start;
+  }
+
+  .home-product-card {
+    border: 2px solid var(--color-border);
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    background: white;
+    transition: all var(--transition-smooth);
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+
+  .home-product-card:nth-child(1) { animation-delay: 0.1s; }
+  .home-product-card:nth-child(2) { animation-delay: 0.2s; }
+  .home-product-card:nth-child(3) { animation-delay: 0.3s; }
+  .home-product-card:nth-child(4) { animation-delay: 0.4s; }
+  .home-product-card:nth-child(5) { animation-delay: 0.5s; }
+  .home-product-card:nth-child(6) { animation-delay: 0.6s; }
+  .home-product-card:nth-child(7) { animation-delay: 0.7s; }
+  .home-product-card:nth-child(8) { animation-delay: 0.8s; }
+
+  .home-product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--color-primary);
+  }
+
+  .home-product-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .home-product-image-wrapper {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1;
+    background: var(--color-background-light);
+  }
+
+  .home-product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-smooth);
+  }
+
+  .home-product-card:hover .home-product-image {
+    transform: scale(1.05);
+  }
+
+  .home-product-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(66, 133, 244, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity var(--transition-smooth);
+  }
+
+  .home-product-card:hover .home-product-overlay {
+    opacity: 1;
+  }
+
+  .home-product-overlay span {
+    color: white;
+    font-weight: 600;
+  }
+
+  .home-product-info {
+    padding: var(--spacing-sm);
+  }
+
+  .home-product-title {
+    font-size: 0.9375rem;
+    margin-bottom: var(--spacing-xs);
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  .home-product-price {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .home-view-all {
+    text-align: center;
+    margin-top: var(--spacing-lg);
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .featured-products-grid {
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: var(--spacing-sm);
+    }
+
+    .catalog-header h2 {
+      font-size: 2rem;
+    }
+  }
+</style>

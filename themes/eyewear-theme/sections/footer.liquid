@@ -1,0 +1,117 @@
+{% comment %}
+  Minimal Footer - Contact Details and Quick Links Only
+{% endcomment %}
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-content">
+      
+      {% comment %} Contact Information {% endcomment %}
+      <div class="footer-contact">
+        <h3>Contact Us</h3>
+        <div class="contact-details">
+          {% if shop.email != blank %}
+            <p><a href="mailto:{{ shop.email }}">{{ shop.email }}</a></p>
+          {% endif %}
+          {% if shop.phone != blank %}
+            <p><a href="tel:{{ shop.phone }}">{{ shop.phone }}</a></p>
+          {% endif %}
+        </div>
+      </div>
+
+      {% comment %} Quick Links {% endcomment %}
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="{{ routes.root_url }}">Shop</a></li>
+          <li><a href="{{ pages.contact.url | default: '/pages/contact' }}">Contact</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    {% comment %} Site Slug / Copyright {% endcomment %}
+    <div class="footer-bottom">
+      <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.</p>
+    </div>
+
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: #fafafa;
+    border-top: 1px solid var(--color-border);
+    margin-top: var(--spacing-xl);
+    padding: var(--spacing-lg) 0 var(--spacing-md);
+  }
+
+  .footer-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .footer-contact h3,
+  .footer-links h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-primary-dark);
+  }
+
+  .contact-details p {
+    margin: 0.5rem 0;
+  }
+
+  .footer-contact a,
+  .footer-links a {
+    color: #666;
+    text-decoration: none;
+    font-size: 0.9375rem;
+    transition: color var(--transition-smooth);
+  }
+
+  .footer-contact a:hover,
+  .footer-links a:hover {
+    color: var(--color-primary);
+  }
+
+  .footer-links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .footer-links li {
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-bottom {
+    text-align: center;
+    padding-top: var(--spacing-md);
+  }
+
+  .footer-bottom p {
+    font-size: 0.875rem;
+    color: #666;
+    margin: 0;
+  }
+
+  @media (max-width: 768px) {
+    .footer-content {
+      grid-template-columns: 1fr;
+      gap: var(--spacing-md);
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": []
+}
+{% endschema %}

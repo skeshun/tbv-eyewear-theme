@@ -1,0 +1,70 @@
+{% comment %}
+  Trust & Medical Disclaimer Section
+  Builds customer confidence with medical-grade messaging
+{% endcomment %}
+
+<div class="trust-disclaimer section">
+  <div class="container">
+    <div class="trust-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--spacing-md); text-align: center;">
+      
+      <div class="trust-item">
+        <h4>Medical Grade Quality</h4>
+        <p style="font-size: 0.875rem; color: var(--color-text-light);">
+          All prescription lenses meet FDA standards and are crafted by licensed opticians.
+        </p>
+      </div>
+
+      <div class="trust-item">
+        <h4>Prescription Verified</h4>
+        <p style="font-size: 0.875rem; color: var(--color-text-light);">
+          We verify all prescriptions with licensed eye care professionals before processing.
+        </p>
+      </div>
+
+      <div class="trust-item">
+        <h4>30-Day Returns</h4>
+        <p style="font-size: 0.875rem; color: var(--color-text-light);">
+          Not satisfied? Return your purchase within 30 days for a full refund.
+        </p>
+      </div>
+
+      <div class="trust-item">
+        <h4>Secure Checkout</h4>
+        <p style="font-size: 0.875rem; color: var(--color-text-light);">
+          Your prescription data is encrypted and stored securely in compliance with HIPAA guidelines.
+        </p>
+      </div>
+
+    </div>
+
+    {% comment %} Medical Disclaimer {% endcomment %}
+    <div class="medical-disclaimer" style="margin-top: var(--spacing-lg); padding: var(--spacing-md); background-color: rgba(var(--color-primary-rgb), 0.05); border-radius: var(--border-radius);">
+      <p style="font-size: 0.875rem; color: var(--color-text-light); line-height: 1.8;">
+        <strong>Medical Disclaimer:</strong> The information provided on this site is for general informational purposes only. 
+        Prescription lenses require a valid prescription from a licensed eye care professional. 
+        We are not a substitute for professional medical advice, diagnosis, or treatment. 
+        Always seek the advice of your physician or qualified health provider with any questions you may have regarding a medical condition.
+      </p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .trust-item h4 {
+    color: var(--color-primary);
+    font-size: 1rem;
+    margin-bottom: var(--spacing-xs);
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Trust & Disclaimer",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Trust & Disclaimer"
+    }
+  ]
+}
+{% endschema %}

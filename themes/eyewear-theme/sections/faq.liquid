@@ -1,0 +1,143 @@
+{% comment %}
+  FAQ Section
+  Addresses common questions about frames, lenses, and prescriptions
+{% endcomment %}
+
+<div class="faq-section section">
+  <div class="container">
+    <h2 class="text-center" style="margin-bottom: var(--spacing-lg);">Frequently Asked Questions</h2>
+    
+    <div class="faq-list">
+      
+      <div class="faq-item">
+        <button class="faq-question" type="button" aria-expanded="false">
+          <span>Can I purchase frames without lenses?</span>
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-answer" style="display: none;">
+          <p>Yes, you can purchase frames only. Simply select "Frames Only" during checkout.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" type="button" aria-expanded="false">
+          <span>Do I need a prescription for non-prescription lenses?</span>
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-answer" style="display: none;">
+          <p>No, non-prescription lenses (plain, blue light, polarized, tinted, photochromic) do not require a prescription.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" type="button" aria-expanded="false">
+          <span>Can I upload my prescription later?</span>
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-answer" style="display: none;">
+          <p>Yes, you can add your prescription during checkout or upload it later. However, we cannot process prescription lenses until we receive your prescription.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" type="button" aria-expanded="false">
+          <span>How long does it take to process prescription lenses?</span>
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-answer" style="display: none;">
+          <p>Once we receive your prescription, prescription lenses typically take 5-7 business days to process and ship.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" type="button" aria-expanded="false">
+          <span>What prescription information do I need to provide?</span>
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-answer" style="display: none;">
+          <p>You'll need SPH (sphere), CYL (cylinder), and AXIS values for both eyes. ADD (addition) is required for bifocal and progressive lenses.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<style>
+  .faq-item {
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: var(--spacing-sm);
+  }
+  
+  .faq-question {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-md);
+    background: none;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-text);
+  }
+  
+  .faq-question:hover {
+    color: var(--color-primary);
+  }
+  
+  .faq-toggle {
+    font-size: 1.5rem;
+    color: var(--color-primary);
+    transition: transform var(--transition-base);
+  }
+  
+  .faq-question[aria-expanded="true"] .faq-toggle {
+    transform: rotate(45deg);
+  }
+  
+  .faq-answer {
+    padding: 0 var(--spacing-md) var(--spacing-md);
+    color: var(--color-text-light);
+  }
+</style>
+
+<script>
+  // FAQ Accordion functionality
+  document.addEventListener('DOMContentLoaded', function() {
+    const faqQuestions = document.querySelectorAll('.faq-question');
+    
+    faqQuestions.forEach(question => {
+      question.addEventListener('click', function() {
+        const isExpanded = this.getAttribute('aria-expanded') === 'true';
+        const answer = this.nextElementSibling;
+        
+        // Close all other FAQs
+        faqQuestions.forEach(q => {
+          if (q !== this) {
+            q.setAttribute('aria-expanded', 'false');
+            q.nextElementSibling.style.display = 'none';
+          }
+        });
+        
+        // Toggle current FAQ
+        this.setAttribute('aria-expanded', !isExpanded);
+        answer.style.display = !isExpanded ? 'block' : 'none';
+      });
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "settings": [],
+  "presets": [
+    {
+      "name": "FAQ"
+    }
+  ]
+}
+{% endschema %}

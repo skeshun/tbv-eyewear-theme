@@ -1,0 +1,350 @@
+{% comment %}
+  Product Eyewear Configurator Section - Improved Layout
+{% endcomment %}
+
+<div class="product-eyewear-wrapper container section">
+  <div class="product-configurator" data-product-id="{{ product.id }}">
+    
+    {% comment %} Product Image on Right {% endcomment %}
+    <div class="product-media">
+      {% if product.featured_image %}
+        <img src="{{ product.featured_image | image_url: width: 800 }}" 
+             alt="{{ product.featured_image.alt | escape }}" 
+             loading="eager"
+             class="product-main-image">
+      {% endif %}
+    </div>
+
+    {% comment %} Product Details and Options on Left {% endcomment %}
+    <div class="product-details-wrapper">
+      
+      <div class="product-header">
+        <h1>{{ product.title }}</h1>
+        <div class="product-price">{{ product.price | money }}</div>
+      </div>
+      
+      {% if product.description != blank %}
+        <div class="product-description">
+          {{ product.description }}
+        </div>
+      {% endif %}
+
+      {% comment %} Purchase Flow Selector {% endcomment %}
+      <div class="purchase-flow-selector">
+        <h3>Choose Your Purchase Option</h3>
+        <div class="flow-options">
+          <button class="flow-option active" data-flow="frames-only" type="button">
+            Frames Only
+          </button>
+          <button class="flow-option" data-flow="lenses-only" type="button">
+            Lenses Only
+          </button>
+          <button class="flow-option" data-flow="complete" type="button">
+            Complete Glasses
+          </button>
+        </div>
+      </div>
+
+      {% comment %} Variant Selector - Frames {% endcomment %}
+      <div class="variant-selector" data-variant-type="frame">
+        <label for="frame-variant" class="form-label">Select Frame</label>
+        <select name="id" id="frame-variant" data-frame-variant class="form-select">
+          {% for variant in product.variants %}
+            <option value="{{ variant.id }}" 
+                    {% if variant == product.selected_or_first_available_variant %}selected{% endif %}>
+              {{ variant.title }} - {{ variant.price | money }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      {% comment %} Lens Selector (inline) {% endcomment %}
+      <div class="lens-selector" style="display: none;">
+        <h4>Select Lens Type</h4>
+        
+        <div class="lens-category">
+          <h5>Prescription Lenses</h5>
+          <div class="form-group">
+            <label><input type="radio" name="lens-type" value="single-vision-plain" data-lens-type="Single Vision (Plain)" data-requires-prescription="true"> Single Vision (Plain)</label>
+          </div>
+          <div class="form-group">
+            <label><input type="radio" name="lens-type" value="single-vision-photochromic" data-lens-type="Single Vision (Photochromic)" data-requires-prescription="true"> Single Vision (Photochromic)</label>
+          </div>
+          <div class="form-group">
+            <label><input type="radio" name="lens-type" value="single-vision-blue-light" data-lens-type="Single Vision (Blue Light)" data-requires-prescription="true"> Single Vision (Blue Light)</label>
+          </div>
+          <div class="form-group">
+            <label><input type="radio" name="lens-type" value="bifocal" data-lens-type="Bifocal" data-requires-prescription="true"> Bifocal</label>
+          </div>
+          <div class="form-group">
+            <label><input type="radio" name="lens-type" value="progressive" data-lens-type="Progressive" data-requires-prescription="true"> Progressive</label>
+          </div>
+          <div class="form-group">
+            <label><input type="radio" name="lens-type" value="reading" data-lens-type="Reading" data-requires-prescription="true"> Reading</label>
+          </div>
+        </div>
+
+        <div class="lens-category">
+          <h5>Non-Prescription Lenses</h5>
+          <div class="form-group">
+            <label><input type="radio" name="lens-type" value="plain" data-lens-type="Plain" data-requires-prescription="false"> Plain</label>
+          </div>
+          <div class="form-group">
+            <label><input type="radio" name="lens-type" value="blue-light" data-lens-type="Blue Light" data-requires-prescription="false"> Blue Light</label>
+          </div>
+          <div class="form-group">
+            <label><input type="radio" name="lens-type" value="polarized" data-lens-type="Polarized" data-requires-prescription="false"> Polarized</label>
+          </div>
+          <div class="form-group">
+            <label><input type="radio" name="lens-type" value="tinted" data-lens-type="Tinted" data-requires-prescription="false"> Tinted</label>
+          </div>
+          <div class="form-group">
+            <label><input type="radio" name="lens-type" value="photochromic" data-lens-type="Photochromic" data-requires-prescription="false"> Photochromic</label>
+          </div>
+        </div>
+      </div>
+
+      {% comment %} Prescription Section (inline) {% endcomment %}
+      <div class="prescription-section" style="display: none;">
+        <h4>Prescription Information</h4>
+        
+        <p class="prescription-note">
+          <strong>Optional:</strong> You can add your prescription now or upload it later. 
+          This helps us prepare your order, but won't block checkout for non-prescription items.
+        </p>
+
+        <form class="prescription-form">
+          <div class="prescription-eye">
+            <h5>Right Eye (OD)</h5>
+            <div class="form-group">
+              <label class="form-label" for="prescription-right-sph">SPH</label>
+              <input type="number" step="0.25" class="form-input" id="prescription-right-sph" name="prescription-right-sph" data-rx-required="SPH (Right Eye)">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prescription-right-cyl">CYL</label>
+              <input type="number" step="0.25" class="form-input" id="prescription-right-cyl" name="prescription-right-cyl">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prescription-right-axis">Axis</label>
+              <input type="number" min="0" max="180" step="1" class="form-input" id="prescription-right-axis" name="prescription-right-axis">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prescription-right-add">ADD (if applicable)</label>
+              <input type="number" step="0.25" class="form-input" id="prescription-right-add" name="prescription-right-add">
+            </div>
+          </div>
+
+          <div class="prescription-eye">
+            <h5>Left Eye (OS)</h5>
+            <div class="form-group">
+              <label class="form-label" for="prescription-left-sph">SPH</label>
+              <input type="number" step="0.25" class="form-input" id="prescription-left-sph" name="prescription-left-sph" data-rx-required="SPH (Left Eye)">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prescription-left-cyl">CYL</label>
+              <input type="number" step="0.25" class="form-input" id="prescription-left-cyl" name="prescription-left-cyl">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prescription-left-axis">Axis</label>
+              <input type="number" min="0" max="180" step="1" class="form-input" id="prescription-left-axis" name="prescription-left-axis">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prescription-left-add">ADD (if applicable)</label>
+              <input type="number" step="0.25" class="form-input" id="prescription-left-add" name="prescription-left-add">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="prescription-file">Upload Prescription (Optional)</label>
+            <div class="file-upload-area">
+              <input type="file" id="prescription-file" name="prescription-file" accept="image/*,.pdf">
+            </div>
+            <p style="font-size: 0.875rem; color: var(--color-text-light); margin-top: var(--spacing-xs);">
+              Accepted formats: JPG, PNG, PDF (Max 10MB)
+            </p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="prescription-notes">Additional Notes (Optional)</label>
+            <textarea class="form-textarea" id="prescription-notes" name="prescription-notes" rows="4"></textarea>
+          </div>
+        </form>
+      </div>
+
+      {% comment %} Quantity {% endcomment %}
+      <div class="quantity-selector">
+        <label for="quantity" class="form-label">Quantity</label>
+        <input type="number" name="quantity" id="quantity" value="1" min="1" class="form-input" style="max-width: 100px;">
+      </div>
+
+      {% comment %} Add to Cart Button {% endcomment %}
+      <button type="button" class="btn btn--large" data-add-to-cart style="width: 100%; margin-top: var(--spacing-md);">
+        Add to Cart
+      </button>
+
+      {% comment %} Optional Prescription Note {% endcomment %}
+      <div class="prescription-optional-note" style="display: none;">
+        <p>
+          <strong>Note:</strong> You can add your prescription now or upload it later. 
+          Prescription is required for prescription lenses, but you won't be blocked from checkout.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .product-configurator {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-lg);
+    align-items: start;
+  }
+
+  .product-media {
+    position: sticky;
+    top: 100px;
+  }
+
+  .product-main-image {
+    width: 100%;
+    height: auto;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-md);
+  }
+
+  .product-details-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  .product-header {
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .product-header h1 {
+    font-size: 2rem;
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .product-price {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .product-description {
+    color: var(--color-text-light);
+    line-height: 1.7;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .purchase-flow-selector h3 {
+    font-size: 1.125rem;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .flow-options {
+    display: flex;
+    gap: var(--spacing-sm);
+    flex-wrap: wrap;
+  }
+
+  .flow-option {
+    padding: 0.75rem 1.5rem;
+    border: 2px solid var(--color-border);
+    border-radius: var(--border-radius-lg);
+    background: white;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-smooth);
+  }
+
+  .flow-option:hover {
+    border-color: var(--color-primary);
+    background: rgba(66, 133, 244, 0.05);
+  }
+
+  .flow-option.active {
+    border-color: var(--color-primary);
+    background: rgba(66, 133, 244, 0.1);
+    font-weight: 600;
+  }
+
+  .variant-selector,
+  .lens-selector,
+  .prescription-section {
+    padding: var(--spacing-md);
+    background: var(--color-background-light);
+    border-radius: var(--border-radius-lg);
+    border: 1px solid var(--color-border);
+  }
+
+  .lens-selector h4,
+  .prescription-section h4 {
+    font-size: 1rem;
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-primary);
+  }
+
+  .lens-category {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .lens-category h5 {
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-xs);
+    color: var(--color-text);
+  }
+
+  .prescription-eye {
+    margin-bottom: var(--spacing-md);
+    padding: var(--spacing-md);
+    background: white;
+    border-radius: var(--border-radius);
+  }
+
+  .prescription-eye h5 {
+    font-size: 0.9375rem;
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-primary);
+  }
+
+  .prescription-note {
+    padding: var(--spacing-sm);
+    background: rgba(66, 133, 244, 0.1);
+    border-left: 3px solid var(--color-primary);
+    border-radius: var(--border-radius);
+    font-size: 0.875rem;
+    margin-bottom: var(--spacing-md);
+  }
+
+  @media (max-width: 968px) {
+    .product-configurator {
+      grid-template-columns: 1fr;
+    }
+
+    .product-media {
+      position: static;
+      order: 1;
+    }
+
+    .product-details-wrapper {
+      order: 2;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Eyewear Configurator",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Eyewear Configurator"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,267 @@
+{% comment %}
+  Search Results Template
+  Clean and beautiful design for search results
+{% endcomment %}
+
+<div class="search-results-page">
+  <div class="search-results-header">
+    <h1 class="search-results-title">
+      {% if search.performed %}
+        Search Results for "{{ search.terms | escape }}"
+      {% else %}
+        Search Products
+      {% endif %}
+    </h1>
+    {% if search.performed %}
+      <p class="search-results-count">
+        {{ search.results_count }} {{ search.results_count | pluralize: 'result', 'results' }} found
+      </p>
+    {% endif %}
+  </div>
+
+  {% if search.performed %}
+    {% paginate search.results by 12 %}
+      {% if search.results_count > 0 %}
+        <div class="search-results-grid">
+          {% for item in search.results %}
+            {% if item.object_type == 'product' %}
+              <div class="search-result-card" data-product-card>
+                <a href="{{ item.url }}" class="search-result-link">
+                  <div class="search-result-image-wrapper">
+                    {% if item.featured_image %}
+                      <img src="{{ item.featured_image | image_url: width: 400 }}" 
+                           alt="{{ item.title | escape }}"
+                           loading="lazy"
+                           class="search-result-image">
+                    {% else %}
+                      <div class="search-result-placeholder"></div>
+                    {% endif %}
+                  </div>
+                  <div class="search-result-info">
+                    <h3 class="search-result-title">{{ item.title }}</h3>
+                    {% if item.price %}
+                      <div class="search-result-price">{{ item.price | money }}</div>
+                    {% endif %}
+                    {% if item.vendor %}
+                      <div class="search-result-vendor">{{ item.vendor }}</div>
+                    {% endif %}
+                  </div>
+                </a>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+
+        {% if paginate.pages > 1 %}
+          <div class="search-pagination">
+            {{ paginate | default_pagination }}
+          </div>
+        {% endif %}
+      {% else %}
+        <div class="search-no-results">
+          <div class="search-no-results-icon">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="M15 15L21 21"/>
+            </svg>
+          </div>
+          <h2>No results found</h2>
+          <p>We couldn't find any products matching "{{ search.terms | escape }}".</p>
+          <a href="{{ routes.collections_url }}/all" class="btn btn--primary">Browse All Products</a>
+        </div>
+      {% endif %}
+    {% endpaginate %}
+  {% else %}
+    <div class="search-empty-state">
+      <div class="search-empty-icon">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="M15 15L21 21"/>
+        </svg>
+      </div>
+      <h2>Start Your Search</h2>
+      <p>Enter a search term above to find products, frames, or lenses.</p>
+    </div>
+  {% endif %}
+</div>
+
+<style>
+  .search-results-page {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: var(--spacing-lg) var(--spacing-sm);
+  }
+
+  .search-results-header {
+    margin-bottom: var(--spacing-lg);
+    text-align: center;
+  }
+
+  .search-results-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+    margin-bottom: var(--spacing-xs);
+    background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .search-results-count {
+    font-size: 1rem;
+    color: var(--color-text-light);
+    margin: 0;
+  }
+
+  .search-results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .search-result-card {
+    border: 2px solid var(--color-border);
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    background: white;
+    transition: all var(--transition-smooth);
+    animation: fadeInUp 0.4s ease-out;
+    animation-fill-mode: both;
+  }
+
+  .search-result-card:nth-child(1) { animation-delay: 0.05s; }
+  .search-result-card:nth-child(2) { animation-delay: 0.1s; }
+  .search-result-card:nth-child(3) { animation-delay: 0.15s; }
+  .search-result-card:nth-child(4) { animation-delay: 0.2s; }
+  .search-result-card:nth-child(5) { animation-delay: 0.25s; }
+  .search-result-card:nth-child(6) { animation-delay: 0.3s; }
+
+  .search-result-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--color-primary);
+  }
+
+  .search-result-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+
+  .search-result-image-wrapper {
+    position: relative;
+    width: 100%;
+    padding-top: 100%;
+    background: var(--color-background-light);
+    overflow: hidden;
+  }
+
+  .search-result-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-smooth);
+  }
+
+  .search-result-card:hover .search-result-image {
+    transform: scale(1.05);
+  }
+
+  .search-result-placeholder {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--color-background-light), var(--color-border));
+  }
+
+  .search-result-info {
+    padding: var(--spacing-md);
+  }
+
+  .search-result-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: var(--spacing-xs);
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .search-result-price {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .search-result-vendor {
+    font-size: 0.875rem;
+    color: var(--color-text-light);
+  }
+
+  .search-pagination {
+    margin-top: var(--spacing-lg);
+    text-align: center;
+  }
+
+  .search-no-results,
+  .search-empty-state {
+    text-align: center;
+    padding: var(--spacing-xl) var(--spacing-md);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .search-no-results-icon,
+  .search-empty-icon {
+    margin-bottom: var(--spacing-md);
+    color: var(--color-text-light);
+  }
+
+  .search-no-results h2,
+  .search-empty-state h2 {
+    font-size: 1.75rem;
+    color: var(--color-text);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .search-no-results p,
+  .search-empty-state p {
+    font-size: 1rem;
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-md);
+    line-height: 1.6;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .search-results-title {
+      font-size: 2rem;
+    }
+
+    .search-results-grid {
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: var(--spacing-sm);
+    }
+  }
+</style>
